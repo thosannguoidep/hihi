@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cảm ơn bạn nữ 2k7 ở HCM đã thức cùng tôi hôm nay 🌙</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts hỗ trợ tiếng Việt đẹp mắt: Quicksand & Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Tải FontAwesome cho các icon dễ thương -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tải Canvas Confetti cho hiệu ứng pháo hoa trái tim & ánh sao -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* Cấu hình font chữ & nền bầu trời đêm chill */
+        body {
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            /* Nền gradient bầu trời đêm Sài Gòn dịu nhẹ: xanh đêm -> tím than -> chàm ấm */
+            background: linear-gradient(-45deg, #0b1021, #161b33, #1e1b4b, #13182e);
+            background-size: 400% 400%;
+            animation: nightSkyShift 18s ease infinite;
+            color: #f8fafc;
+        }
+
+        h1, h2, h3, .font-title {
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        @keyframes nightSkyShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Hiệu ứng kính mờ ban đêm (Dark Glassmorphism) với ánh viền vàng ấm & hồng pastel */
+        .night-glass-card {
+            background: rgba(23, 28, 54, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1.5px solid rgba(253, 224, 71, 0.25);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 
+                        0 0 30px rgba(244, 114, 182, 0.12),
+                        inset 0 0 24px rgba(253, 224, 71, 0.05);
+        }
+
+        /* Hiệu ứng lơ lửng nhẹ cho thẻ chính */
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .floating-card {
+            animation: floatCard 6s ease-in-out infinite;
+        }
+
+        /* Ánh trăng khuyết tỏa sáng dịu ở góc màn hình */
+        .crescent-moon-glow {
+            box-shadow: 0 0 45px 12px rgba(253, 224, 71, 0.22);
+            animation: moonPulse 5s ease-in-out infinite;
+        }
+
+        @keyframes moonPulse {
+            0%, 100% { transform: scale(1) rotate(-12deg); opacity: 0.9; }
+            50% { transform: scale(1.06) rotate(-8deg); opacity: 1; }
+        }
+
+        /* Ngôi sao lấp lánh cố định trên nền trời */
+        .twinkling-star {
+            position: fixed;
+            border-radius: 50%;
+            background-color: #fef08a;
+            pointer-events: none;
+            z-index: 0;
+            animation: twinkle ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 0.95; transform: scale(1.25); box-shadow: 0 0 8px #fde047; }
+        }
+
+        /* Hiệu ứng hạt trái tim & đom đóm bay lên */
+        .floating-particle {
+            position: fixed;
+            bottom: -40px;
+            pointer-events: none;
+            z-index: 0;
+            animation: riseUp linear forwards;
+        }
+
+        @keyframes riseUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.8;
+            }
+            85% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Hiệu ứng rung nhẹ khi nhận cái ôm chúc ngủ ngon */
+        @keyframes hugBounce {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.04) rotate(-1.5deg); }
+            50% { transform: scale(1.06) rotate(1.5deg); }
+            75% { transform: scale(1.03) rotate(-0.8deg); }
+        }
+        .hug-animation {
+            animation: hugBounce 0.65s ease-in-out;
+        }
+
+        /* Hiệu ứng hiện lời nhắn mượt mà */
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.96) translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .animate-message {
+            animation: fadeInScale 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Tùy chỉnh thanh cuộn tối màu */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(244, 114, 182, 0.4);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 relative selection:bg-pink-400/30 selection:text-pink-200">
+
+    <!-- Container chứa các ngôi sao lấp lánh và hạt đom đóm/trái tim bay -->
+    <div id="night-sky-container" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- Vầng trăng khuyết trang trí góc trên bên phải -->
+    <div class="fixed top-6 right-6 sm:top-10 sm:right-12 pointer-events-none z-0 opacity-85">
+        <div class="w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-amber-200/10 flex items-center justify-center crescent-moon-glow">
+            <span class="text-4xl sm:text-5xl select-none drop-shadow-[0_0_15px_rgba(253,224,71,0.7)]">🌙</span>
+        </div>
+    </div>
+
+    <!-- Nội dung chính -->
+    <main class="w-full max-w-lg z-10 my-auto">
+        <!-- Thẻ thư đêm khuya -->
+        <div id="main-card" class="night-glass-card rounded-3xl p-6 sm:p-10 text-center transition-all duration-300 floating-card relative overflow-hidden">
+            
+            <!-- Ánh đèn vàng ấm hắt nhẹ từ đỉnh thẻ -->
+            <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-36 bg-amber-300/15 rounded-full blur-3xl pointer-events-none"></div>
+
+            <!-- Nhãn nhỏ phía trên -->
+            <div class="flex flex-wrap justify-center items-center gap-2 mb-5">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold tracking-wide bg-amber-400/15 text-amber-200 border border-amber-300/30 shadow-sm">
+                    <i class="fa-solid fa-moon text-amber-300"></i>
+                    Gửi từ cuộc trò chuyện đêm khuya trên CVNL
+                </span>
+            </div>
+
+            <!-- Biểu tượng trăng sao & thư ấm áp -->
+            <div class="relative w-20 h-20 mx-auto mb-5 flex items-center justify-center">
+                <div class="absolute inset-0 bg-gradient-to-tr from-amber-300/40 to-pink-400/40 rounded-full blur-md animate-pulse"></div>
+                <div class="relative w-18 h-18 bg-slate-900/90 rounded-full p-4 shadow-lg flex items-center justify-center border border-amber-200/40">
+                    <span class="text-4xl select-none" role="img" aria-label="night-letter">🌌</span>
+                </div>
+            </div>
+
+            <!-- Tiêu đề chính theo đúng yêu cầu của bạn -->
+            <h1 class="font-title text-2xl sm:text-3xl md:text-[32px] font-bold text-amber-50 leading-snug mb-4 tracking-tight">
+                Cảm ơn <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-pink-300 to-rose-300">bạn nữ 2k7 ở HCM</span> đã thức cùng tôi hôm nay
+            </h1>
+
+            <!-- Lời dẫn ấm áp, chill -->
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6 px-1">
+                Sài Gòn đêm nay chắc đã khuya rồi, cảm ơn cậu vì giữa thế giới ẩn danh của CVNL đã không vội rời đi, mà ở lại trò chuyện và thức cùng tớ qua những giờ phút thật chill như thế này. ✨
+            </p>
+
+            <!-- Khu vực Hộp Thư Đêm Khuya (Mở từng mảnh giấy lời nhắn) -->
+            <div class="bg-slate-900/65 rounded-2xl p-5 mb-6 border border-pink-300/20 shadow-inner relative min-h-[140px] flex flex-col justify-center items-center">
+                <div class="absolute -top-3 left-4 bg-gradient-to-r from-amber-400 to-pink-400 text-slate-950 text-[11px] font-extrabold px-3 py-0.5 rounded-full shadow-md flex items-center gap-1.5">
+                    <i class="fa-solid fa-envelope-open-text"></i> Hộp thư nhỏ lúc nửa đêm
+                </div>
+
+                <!-- Nội dung lời nhắn hiển thị -->
+                <div id="message-display" class="animate-message text-amber-50/95 text-sm sm:text-base font-medium leading-relaxed italic mt-1">
+                    "Bấm vào nút <span class="text-amber-300 font-bold not-italic">Mở lời nhắn đêm khuya</span> bên dưới để xem những điều tớ muốn gửi tới cô bạn 2k7 ở Sài Gòn nhé! 🌙"
+                </div>
+
+                <!-- Chỉ số lời nhắn -->
+                <div id="message-counter" class="text-[11px] text-slate-400 mt-3 font-semibold">
+                    Chưa mở mảnh giấy nào (0/8)
+                </div>
+            </div>
+
+            <!-- Các nút tương tác chính -->
+            <div class="flex flex-col sm:flex-row gap-3 justify-center items-stretch sm:items-center">
+                <!-- Nút 1: Mở lời nhắn cảm ơn -->
+                <button id="btn-secret" onclick="openSecretMessage()" class="flex-1 group relative inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl font-bold text-slate-950 bg-gradient-to-r from-amber-200 via-amber-300 to-pink-300 hover:from-amber-300 hover:to-pink-400 shadow-lg shadow-amber-400/20 hover:shadow-pink-400/30 active:scale-95 transition-all duration-200 cursor-pointer">
+                    <i class="fa-solid fa-wand-magic-sparkles group-hover:rotate-12 transition-transform"></i>
+                    <span>Mở lời nhắn đêm khuya</span>
+                </button>
+
+                <!-- Nút 2: Gửi một cái ôm & chúc ngủ ngon -->
+                <button id="btn-hug" onclick="sendGoodnightHug()" class="flex-1 group inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl font-bold text-pink-200 bg-pink-500/15 hover:bg-pink-500/25 border border-pink-300/35 shadow-sm hover:shadow active:scale-95 transition-all duration-200 cursor-pointer">
+                    <span class="text-lg group-hover:scale-125 transition-transform">🫂</span>
+                    <span>Ôm & chúc ngủ ngon</span>
+                </button>
+            </div>
+
+            <!-- Thanh trạng thái lượt ôm & nút viết hồi âm -->
+            <div class="mt-6 pt-4 border-t border-slate-700/60 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+                <div class="flex items-center gap-1.5 bg-slate-900/60 px-3 py-1.5 rounded-full border border-pink-300/20">
+                    <i class="fa-solid fa-heart text-pink-400 animate-pulse"></i>
+                    <span>Đã gửi <strong id="hug-count" class="text-pink-300 font-bold">0</strong> cái ôm chúc ngủ ngon</span>
+                </div>
+
+                <button onclick="openWriteModal()" class="inline-flex items-center gap-1.5 text-amber-200 hover:text-amber-100 font-semibold px-3 py-1.5 rounded-full hover:bg-amber-300/10 transition-colors cursor-pointer">
+                    <i class="fa-solid fa-pen-nib"></i>
+                    <span>Ghi lại vài dòng</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer nhỏ xinh -->
+        <footer class="text-center mt-5 text-xs text-slate-400 font-medium">
+            <p>Ngủ thật ngon nha cô bạn 2k7 Sài Gòn — chúc cậu mơ những giấc mơ đẹp nhất 💤✨</p>
+        </footer>
+    </main>
+
+    <!-- Thông báo nổi (Toast) thay thế cho alert() -->
+    <div id="toast-notification" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-4 w-[90%] max-w-md">
+        <div class="bg-slate-900/95 backdrop-blur-md border border-amber-300/40 text-amber-50 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center justify-center gap-3 text-sm font-semibold text-center">
+            <span id="toast-icon" class="text-xl shrink-0">🌙</span>
+            <span id="toast-text">Đã gửi một cái ôm ấm áp và lời chúc ngủ ngon tới cậu!</span>
+        </div>
+    </div>
+
+    <!-- Modal viết hồi âm nhỏ -->
+    <div id="reply-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm transition-opacity">
+        <div class="bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-amber-300/30 animate-message text-slate-100">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-title text-lg font-bold text-amber-200 flex items-center gap-2">
+                    <span class="text-xl">🌠</span> Nhắn lại trước khi đi ngủ
+                </h3>
+                <button onclick="closeWriteModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300 cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-400 mb-3 leading-relaxed">
+                Nếu cậu muốn để lại một lời nhắn nhỏ trước khi khép mắt ngủ (hoặc chụp màn hình gửi lại trên CVNL), hãy viết vào đây nhé:
+            </p>
+            <textarea id="reply-input" rows="3" placeholder="Ví dụ: Cảm ơn cậu nha, nay thức nói chuyện vui lắm, ngủ ngon nhé! :>" class="w-full rounded-2xl border border-pink-300/30 focus:border-amber-300 focus:outline-none p-3.5 text-sm text-amber-50 bg-slate-950/70 placeholder-slate-500 resize-none mb-4"></textarea>
+            
+            <div class="flex gap-2 justify-end">
+                <button onclick="closeWriteModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:bg-slate-800 cursor-pointer">
+                    Đóng
+                </button>
+                <button onclick="submitReply()" class="px-5 py-2 rounded-xl text-xs font-bold text-slate-950 bg-gradient-to-r from-amber-200 to-pink-300 hover:from-amber-300 hover:to-pink-400 shadow-md cursor-pointer">
+                    Ghim lên hộp thư ✨
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Danh sách 8 lời nhắn chân thành, chill dành riêng cho bạn nữ 2k7 ở TP.HCM
+        const nightMessages = [
+            "Cảm ơn bạn nữ 2k7 ở Sài Gòn vì hôm nay đã thức khuya trò chuyện cùng tớ trên CVNL. Có cậu nói chuyện làm buổi đêm bớt trống trải hẳn! 🌙",
+            "2k7 chắc cũng đang có nhiều áp lực học hành và dự định riêng đúng không? Cảm ơn cậu đã dành khoảng thời gian quý giá buổi tối để tâm sự cùng tớ nhé. ✨",
+            "Không khí Sài Gòn về đêm chắc dễ chịu hơn ban ngày rồi nhỉ. Mong là cuộc trò chuyện nhỏ hôm nay cũng mang lại cho cậu một chút niềm vui nhẹ nhàng. 🌆",
+            "Giữa hàng ngàn lượt ghép đôi ngẫu nhiên trên CVNL, gặp được một bạn nữ 2k7 dễ thương và chịu lắng nghe như cậu thật sự là một điều may mắn. 🍀",
+            "Thức khuya cùng nhau vui thật đấy, nhưng xong cuộc trò chuyện này cậu nhớ đi ngủ sớm để giữ gìn sức khỏe và làn da nhé! 💤",
+            "Nếu một ngày nào đó vô tình gặp lại nhau trên CVNL lần nữa, hy vọng chúng mình vẫn nhận ra nhau qua chiếc web đêm khuya này. 💌",
+            "Chúc cô bạn 2k7 ở TP.HCM luôn rạng rỡ, học tập thật tốt và gặp toàn những điều dịu dàng nhất trong cuộc sống nha! 🌸",
+            "Cảm ơn cậu một lần nữa vì đã thức cùng tớ hôm nay. Chúc cậu ngủ thật ngon và có một giấc mơ thật đẹp! 💖"
+        ];
+
+        let currentIndex = -1;
+        let hugCount = 0;
+        let toastTimeout;
+
+        // Mở từng lời nhắn đêm khuya
+        function openSecretMessage() {
+            const displayEl = document.getElementById('message-display');
+            const counterEl = document.getElementById('message-counter');
+
+            currentIndex = (currentIndex + 1) % nightMessages.length;
+            const message = nightMessages[currentIndex];
+
+            // Kích hoạt lại hiệu ứng chuyển cảnh
+            displayEl.classList.remove('animate-message');
+            void displayEl.offsetWidth;
+            displayEl.classList.add('animate-message');
+
+            displayEl.innerHTML = `"${message}"`;
+            counterEl.textContent = `Mảnh giấy đêm khuya ${currentIndex + 1} / ${nightMessages.length}`;
+
+            triggerStarConfetti();
+        }
+
+        // Gửi một cái ôm và lời chúc ngủ ngon
+        function sendGoodnightHug() {
+            hugCount++;
+            document.getElementById('hug-count').textContent = hugCount;
+
+            // Hiệu ứng rung nhẹ ấm áp trên thẻ
+            const card = document.getElementById('main-card');
+            card.classList.remove('hug-animation');
+            void card.offsetWidth;
+            card.classList.add('hug-animation');
+
+            const goodnightQuotes = [
+                "Đã gửi một cái ôm thật ấm và lời chúc ngủ ngon tới bạn nữ 2k7 HCM! 🫂🌙",
+                "Chúc cô bạn Sài Gòn ngủ thật ngon, mai thức dậy tràn đầy năng lượng nhé! ✨💖",
+                "Cái ôm đêm khuya đã được chuyển thành công! Cảm ơn cậu vì hôm nay :> 🌸",
+                "Ngủ ngoan nha 2k7 ơi, cảm ơn vì đã thức cùng tớ một buổi tối thật chill! 💤"
+            ];
+            const msg = goodnightQuotes[hugCount % goodnightQuotes.length];
+            showToast("🌙", msg);
+
+            triggerHeartConfetti();
+        }
+
+        // Hiển thị thông báo Toast
+        function showToast(icon, text) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-icon').textContent = icon;
+            document.getElementById('toast-text').textContent = text;
+
+            toast.classList.remove('opacity-0', '-translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-4');
+            }, 3400);
+        }
+
+        // Pháo giấy ánh sao vàng dịu nhẹ khi mở lời nhắn
+        function triggerStarConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 25,
+                    spread: 55,
+                    origin: { y: 0.65 },
+                    colors: ['#fde047', '#f9a8d4', '#fbcfe8', '#fef08a']
+                });
+            }
+        }
+
+        // Pháo hoa trái tim pastel & vàng ấm khi bấm nút Ôm & chúc ngủ ngon
+        function triggerHeartConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 45,
+                    spread: 75,
+                    origin: { y: 0.6 },
+                    colors: ['#f472b6', '#fb7185', '#fde047', '#e879f9']
+                });
+            }
+        }
+
+        // Khởi tạo bầu trời sao lấp lánh cố định
+        function initTwinklingStars() {
+            const container = document.getElementById('night-sky-container');
+            if (!container) return;
+
+            const starCount = 45;
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'twinkling-star';
+                
+                const size = Math.random() * 2.5 + 1.5; // 1.5px - 4px
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                star.style.animationDelay = (Math.random() * 4) + 's';
+
+                container.appendChild(star);
+            }
+        }
+
+        // Tạo các hạt ánh sáng / trái tim nhỏ bay lên nhẹ nhàng
+        function createFloatingParticle() {
+            const container = document.getElementById('night-sky-container');
+            if (!container) return;
+
+            const particle = document.createElement('div');
+            const icons = ['✨', '💗', '🌙', '⭐', '🌸', '💫'];
+            const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+
+            particle.className = 'floating-particle select-none';
+            particle.textContent = randomIcon;
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.fontSize = (Math.random() * 12 + 12) + 'px';
+
+            const duration = Math.random() * 8 + 9; // 9s - 17s
+            particle.style.animationDuration = duration + 's';
+
+            container.appendChild(particle);
+
+            setTimeout(() => {
+                particle.remove();
+            }, duration * 1000);
+        }
+
+        // Xử lý Modal ghi lại lời nhắn
+        function openWriteModal() {
+            const modal = document.getElementById('reply-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('reply-input').focus();
+        }
+
+        function closeWriteModal() {
+            const modal = document.getElementById('reply-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitReply() {
+            const input = document.getElementById('reply-input');
+            const text = input.value.trim();
+            if (!text) {
+                showToast("✍️", "Cậu chưa viết gì nè, gõ vài chữ dễ thương nhé!");
+                return;
+            }
+
+            const displayEl = document.getElementById('message-display');
+            const counterEl = document.getElementById('message-counter');
+
+            displayEl.classList.remove('animate-message');
+            void displayEl.offsetWidth;
+            displayEl.classList.add('animate-message');
+
+            displayEl.textContent = `"${text}"`;
+            counterEl.innerHTML = `<span class="text-pink-300">✨ Hồi âm từ bạn nữ 2k7 ở HCM ✨</span>`;
+
+            input.value = '';
+            closeWriteModal();
+            triggerHeartConfetti();
+            showToast("💌", "Đã ghim lời nhắn của cậu lên hộp thư đêm khuya!");
+        }
+
+        // Chạy hiệu ứng bầu trời sao khi tải trang
+        window.addEventListener('DOMContentLoaded', () => {
+            initTwinklingStars();
+            setInterval(createFloatingParticle, 1100);
+            for (let i = 0; i < 5; i++) {
+                setTimeout(createFloatingParticle, i * 350);
+            }
+        });
+    </script>
+</body>
+</html>
